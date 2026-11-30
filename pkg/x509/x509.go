@@ -117,6 +117,6 @@ func VerifyCertChain(certs []*x509.Certificate, signer crypto.Signer, enforceInt
 		return err
 	}
 
-	// Verify the key's strength
-	return cryptoutils.ValidatePubKey(signer.Public())
+	// x509.Verify accepts 1024-bit leaf keys, so retain the existing signer key policy.
+	return cryptoutils.ValidatePubKey(signer.Public()) //nolint:staticcheck
 }
