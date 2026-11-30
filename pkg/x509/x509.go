@@ -23,7 +23,6 @@ import (
 	"errors"
 
 	"github.com/sigstore/sigstore/pkg/cryptoutils"
-	"github.com/sigstore/sigstore/pkg/cryptoutils/goodkey"
 )
 
 var (
@@ -135,8 +134,8 @@ func VerifyCertChain(certs []*x509.Certificate, signer crypto.Signer, enforceInt
 	}
 	// ========================================
 
-	// Verify the key's strength
-	return goodkey.ValidatePubKey(signer.Public())
+	// x509.Verify accepts 1024-bit leaf keys, so retain the existing signer key policy.
+	return cryptoutils.ValidatePubKey(signer.Public()) //nolint:staticcheck
 }
 
 // RHTAS FIPS - DO NOT REMOVE
