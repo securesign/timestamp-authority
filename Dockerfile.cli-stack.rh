@@ -12,10 +12,10 @@ RUN git config --global --add safe.directory /opt/app-root/src && \
     go mod edit -godebug=fips140=auto && \
     make -f Build.mak cross-platform
 
-FROM --platform=linux/amd64   quay.io/securesign/fetch-tsa-certs@sha256:d572f19f34f4c03f18ed3f9d23472a6bd267a42011b47a694f0353e7db4568a0 AS build-amd64
-FROM --platform=linux/arm64   quay.io/securesign/fetch-tsa-certs@sha256:2d804460bbd6502ed0e2123505eef0f4ae8fe226e3736541149f9b3f2e6b6cb2 AS build-arm64
-FROM --platform=linux/ppc64le quay.io/securesign/fetch-tsa-certs@sha256:4076b04d888c0198790eb72f23396a0e383e45abd148c076c73f1d41da3f03b5 AS build-ppc64le
-FROM --platform=linux/s390x   quay.io/securesign/fetch-tsa-certs@sha256:007d65940614b1d5233ca36da8c8b119a3640af110888b5e142010f208e784e3 AS build-s390x
+FROM --platform=linux/amd64   quay.io/securesign/fetch-tsa-certs@sha256:4f80dd515478a7c4c4b5e55691fe58c0dc250c47c300d05c933567c275035a36 AS build-amd64
+FROM --platform=linux/arm64   quay.io/securesign/fetch-tsa-certs@sha256:5c8359e1f35fa4fd60693fc63455016b603dfc15b0a0b34aaccda2ea01824b8e AS build-arm64
+FROM --platform=linux/ppc64le quay.io/securesign/fetch-tsa-certs@sha256:0e1bbf270839a70767fc5852ded43341c61e558ec83391bbf363be89037fd9ce AS build-ppc64le
+FROM --platform=linux/s390x   quay.io/securesign/fetch-tsa-certs@sha256:5f1b50140fc76a2fde5c781cdf153b026817c5038af8bfce2d568c532c75e33e AS build-s390x
 
 FROM registry.redhat.io/ubi9/go-toolset:9.9-1796030118@sha256:f221d18df2cfd52d604d4329bde77bb938cc3b049ae3061d299c76c84270fdb6 AS packager
 USER root
