@@ -29,7 +29,7 @@ RUN go build -ldflags "${SERVER_LDFLAGS}" ./cmd/timestamp-server
 RUN CGO_ENABLED=0 go build -gcflags "all=-N -l" -ldflags "${SERVER_LDFLAGS}" -o timestamp-server_debug ./cmd/timestamp-server
 
 # debug compile options & debugger
-FROM registry.redhat.io/ubi9/go-toolset:9.8-1792906297@sha256:5d3a21b63721786a1f6832a1369ed5db4058a613ec0483ec57b83fadc1fa6c56 as debug
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1796030118@sha256:f221d18df2cfd52d604d4329bde77bb938cc3b049ae3061d299c76c84270fdb6 as debug
 RUN go install github.com/go-delve/delve/cmd/dlv@v1.9.0
 
 # overwrite server and include debugger
