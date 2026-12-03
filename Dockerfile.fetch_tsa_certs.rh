@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/go-toolset:9.9-1796030118@sha256:f221d18df2cfd52d604d4329bde77bb938cc3b049ae3061d299c76c84270fdb6 as build-env
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1796230037@sha256:4759297bd367dcb2c87c17178049b1c09237ded9ac3b4e43a2b6fec243de225a as build-env
 USER root
 ENV APP_ROOT=/opt/app-root
 ENV GOPATH=$APP_ROOT
@@ -16,7 +16,7 @@ ADD ./Build.mak $APP_ROOT/src/Build.mak
 RUN go mod edit -godebug=fips140=auto && \
     make -f Build.mak fetch-tsa-certs-linux
 
-FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:08d4c70f1baf6537a0728656cf7942d561e74a35916509d205b6519861266352
+FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
 ENV APP_ROOT=/opt/app-root
 WORKDIR $APP_ROOT/src/
 
