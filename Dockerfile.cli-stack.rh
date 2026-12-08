@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/go-toolset:9.9-1796061122@sha256:03becdb9dd4e40dc65cd68fdf2c97e3a9ea513ef68990de6438ce67909c62d5d AS build-cross-platform
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1796287627@sha256:831fdebca4c476fd1346372cb956d3080f9b6f438100c49f88088791dd3f5b92 AS build-cross-platform
 ENV APP_ROOT=/opt/app-root \
     GOPATH=/opt/app-root
 
@@ -16,7 +16,7 @@ FROM --platform=linux/arm64   quay.io/securesign/fetch-tsa-certs@sha256:1a17921e
 FROM --platform=linux/ppc64le quay.io/securesign/fetch-tsa-certs@sha256:4ebba4feca4a8e4dc7bcd3fba6fef7bfcc98d1b6d62b6c39b55028899ab0b458 AS build-ppc64le
 FROM --platform=linux/s390x   quay.io/securesign/fetch-tsa-certs@sha256:1f50da373c382b0e9d4935d32e906112b6630454e01b62fa2f5ff9b19f3467b5 AS build-s390x
 
-FROM registry.redhat.io/ubi9/go-toolset:9.9-1796061122@sha256:03becdb9dd4e40dc65cd68fdf2c97e3a9ea513ef68990de6438ce67909c62d5d AS packager
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1796287627@sha256:831fdebca4c476fd1346372cb956d3080f9b6f438100c49f88088791dd3f5b92 AS packager
 USER root
 RUN mkdir -p /binaries
 
