@@ -3,25 +3,25 @@ module github.com/sigstore/timestamp-authority/v2
 go 1.27
 
 require (
-	cloud.google.com/go/security v1.26.0
-	github.com/beevik/ntp v1.5.0
-	github.com/digitorus/pkcs7 v0.0.0-20250730155240-ffadbf3f398c
-	github.com/digitorus/timestamp v0.0.0-20250524132541-c45532741eea
+	cloud.google.com/go/security v1.29.1
+	github.com/beevik/ntp v1.6.0
+	github.com/digitorus/pkcs7 v0.0.0-20261207145846-7cfcfa4eef35
+	github.com/digitorus/timestamp v0.0.0-20260914073129-b4b58b92aa51
 	github.com/go-chi/chi/v5 v5.4.0
-	github.com/go-openapi/errors v0.22.8
-	github.com/go-openapi/loads v0.24.0
-	github.com/go-openapi/runtime v0.32.4
-	github.com/go-openapi/spec v0.22.6
-	github.com/go-openapi/strfmt v0.26.4
-	github.com/go-openapi/swag/cmdutils v0.27.0
-	github.com/go-openapi/swag/jsonutils v0.27.0
-	github.com/go-openapi/swag/netutils v0.27.0
-	github.com/go-playground/validator/v10 v10.30.3
+	github.com/go-openapi/errors v0.22.9
+	github.com/go-openapi/loads v0.25.5
+	github.com/go-openapi/runtime v0.33.6
+	github.com/go-openapi/spec v1.0.2
+	github.com/go-openapi/strfmt v0.27.5
+	github.com/go-openapi/swag/cmdutils v0.29.3
+	github.com/go-openapi/swag/jsonutils v0.29.3
+	github.com/go-openapi/swag/netutils v0.29.3
+	github.com/go-playground/validator/v10 v10.30.6
 	github.com/google/go-cmp v0.7.0
 	github.com/mitchellh/go-homedir v1.1.0
 	github.com/mitchellh/mapstructure v1.5.0
 	github.com/pkg/errors v0.9.1
-	github.com/prometheus/client_golang v1.23.2
+	github.com/prometheus/client_golang v1.25.0
 	github.com/rs/cors v1.11.1
 	github.com/sigstore/sigstore v1.11.4
 	github.com/sigstore/sigstore/pkg/signature/kms/aws v1.11.4
@@ -29,18 +29,18 @@ require (
 	github.com/sigstore/sigstore/pkg/signature/kms/gcp v1.11.4
 	github.com/sigstore/sigstore/pkg/signature/kms/hashivault v1.11.4
 	github.com/spf13/cobra v1.10.2
-	github.com/spf13/pflag v1.0.10
+	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	github.com/tink-crypto/tink-go-awskms/v3 v3.0.0
-	github.com/tink-crypto/tink-go-gcpkms/v2 v2.3.0
+	github.com/tink-crypto/tink-go-gcpkms/v2 v2.4.0
 	github.com/tink-crypto/tink-go-hcvault/v2 v2.5.0
 	github.com/tink-crypto/tink-go/v2 v2.9.0
-	github.com/urfave/negroni v1.0.0
+	github.com/urfave/negroni/v3 v3.1.2
 	go.uber.org/goleak v1.3.0
 	go.uber.org/zap v1.28.0
 	golang.org/x/net v0.62.0
 	google.golang.org/protobuf v1.36.12
-	sigs.k8s.io/release-utils v0.12.4
+	sigs.k8s.io/release-utils v0.12.5
 	sigs.k8s.io/yaml v1.6.0
 )
 
@@ -166,4 +166,4 @@ require (
 
 // Tink GCP KMS tests still import googleapis/cloud/kms/v1, removed in newer genproto.
 // Remove this pin once Tink updates those imports.
-replace google.golang.org/genproto => google.golang.org/genproto v0.0.0-20260723215102-3fe39f3c1018
+replace google.golang.org/genproto => google.golang.org/genproto v0.0.0-20261208174415-ec42e8b014cb
